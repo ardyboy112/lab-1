@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -144,9 +145,9 @@
         }
 
         .profile-pic {
+            display: block;
             width: 220px;
             height: auto;
-            flex-shrink: 0;
             padding: 6px;
             background: #0a0a0c;
             border: 2px solid #e5e7eb;
@@ -162,11 +163,16 @@
         .about-text p:first-child {
             margin-top: 0;
         }
+        .photo-col {
+            width: 236px;
+            flex-shrink: 0;
+        }
+
         .tags {
-            display: flex;
-            flex-wrap: wrap;
+            display: grid;
             gap: 10px;
             margin-top: 25px;
+            text-align: center;
         }
 
         .tag {
@@ -207,7 +213,16 @@
         <p>Aaditya Ramesh</p>
 
         <div class="about">
-            <img src="IMG_0001.jpg" alt="Photo of Aaditya Ramesh" class="profile-pic">
+            <div class="photo-col">
+                <img src="IMG_0001.jpg" alt="Photo of Aaditya Ramesh" class="profile-pic">
+
+                <div class="tags">
+                    <span class="tag">Azure</span>
+                    <span class="tag">Terraform</span>
+                    <a class="tag" href="https://github.com/ardyboy112" target="_blank" rel="noopener">GitHub</a>
+                    <a class="tag" href="https://www.linkedin.com/in/aadityarameshatdrexel/" target="_blank" rel="noopener">LinkedIn</a>
+                </div>
+            </div>
 
             <div class="about-text">
                 <p>Major: Data Science & Economics</p>
@@ -221,12 +236,6 @@
                     Outside of class, I work as a cloud engineer at Medical Guardian, where I see firsthand how the cloud systems that support modern applications, including AI, are built and deployed.
                 </p>
 
-                <div class="tags">
-                    <span class="tag">Azure</span>
-                    <span class="tag">Terraform</span>
-                    <a class="tag" href="https://github.com/ardyboy112" target="_blank" rel="noopener">GitHub</a>
-                    <a class="tag" href="https://www.linkedin.com/in/aadityarameshatdrexel/" target="_blank" rel="noopener">LinkedIn</a>
-                </div>
             </div>
         </div>
     </main>
