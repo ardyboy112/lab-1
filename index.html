@@ -69,7 +69,7 @@
         main {
             position: relative;
             z-index: 1;
-            max-width: 700px;
+            max-width: 900px;
             margin: -140px auto 0;
             padding: 40px;
             background: linear-gradient(160deg, #1a1a1f, #0e0e11);
@@ -78,7 +78,7 @@
             box-shadow: 0 20px 60px rgba(0, 0, 0, 0.7);
         }
 
-        main p:first-of-type {
+        main > p:first-of-type {
             font-family: "Michroma", Arial, sans-serif;
             font-size: 2em;
             font-weight: normal;
@@ -91,14 +91,14 @@
             color: transparent;
         }
 
-        main p:first-of-type::after {
+        main > p:first-of-type::after {
             content: "";
             display: block;
             width: 220px;
             height: 3px;
             margin-top: 12px;
-            background: linear-gradient(90deg, transparent, #ff3b1f, transparent);
-            box-shadow: 0 0 12px #ff3b1f, 0 0 30px #ff3b1f;
+            background: linear-gradient(90deg, transparent, #e5e7eb, transparent);
+            box-shadow: 0 0 12px #e5e7eb, 0 0 30px rgba(229, 231, 235, 0.5);
             animation: glow 2.5s ease-in-out infinite;
         }
 
@@ -134,8 +134,34 @@
         }
 
         nav a:hover {
-            background: #ff3b1f;
+            background: #e5e7eb;
             color: #0a0a0c;
+        }
+        .about {
+            display: flex;
+            gap: 30px;
+            align-items: flex-start;
+        }
+
+        .profile-pic {
+            width: 180px;
+            height: 180px;
+            flex-shrink: 0;
+            object-fit: cover;
+            padding: 6px;
+            background: #0a0a0c;
+            border: 2px solid #e5e7eb;
+            border-radius: 4px;
+            animation: borderGlow 2.5s ease-in-out infinite;
+        }
+
+        @keyframes borderGlow {
+            0%, 100% { box-shadow: 0 0 8px rgba(229, 231, 235, 0.4); }
+            50%      { box-shadow: 0 0 16px #e5e7eb, 0 0 36px rgba(229, 231, 235, 0.6); }
+        }
+
+        .about-text p:first-child {
+            margin-top: 0;
         }
     </style>
 </head>
@@ -158,16 +184,22 @@
     <main>
         <p>Aaditya Ramesh</p>
 
-        <p>Major: Data Science & Economics</p>
+        <div class="about">
+            <img src="IMG_0001.jpg" alt="Photo of Aaditya Ramesh" class="profile-pic">
 
-        <p>
-            I am taking this course because I want a solid understanding of how artificial intelligence works and how it is changing the technology I use and build every day.
-            By the end of the course, I hope to understand AI well enough to follow talks and papers from AI conferences without getting lost in the terminology.
-            AI first felt real to me when my dad brought an Amazon Alexa home. It was the first time I saw a device in our house understand spoken requests and respond to them, and looking back, it was my first hands-on experience with speech recognition and natural language processing, even though I did not know those terms then.
-            My main concern about AI is how it will affect people's jobs. Many people worry their work will be automated, and I want to learn how realistic that fear is and how workers can be supported as these tools spread.
-            The course objective I am most curious about is machine learning fundamentals, because I want to understand how models are designed and structured, not just what they can do.
-            Outside of class, I work as a cloud engineer at Medical Guardian, where I see firsthand how the cloud systems that support modern applications, including AI, are built and deployed.
-        </p>
+            <div class="about-text">
+                <p>Major: Data Science & Economics</p>
+
+                <p>
+                    I am taking this course because I want a solid understanding of how artificial intelligence works and how it is changing the technology I use and build every day.
+                    By the end of the course, I hope to understand AI well enough to follow talks and papers from AI conferences without getting lost in the terminology.
+                    AI first felt real to me when my dad brought an Amazon Alexa home. It was the first time I saw a device in our house understand spoken requests and respond to them, and looking back, it was my first hands-on experience with speech recognition and natural language processing, even though I did not know those terms then.
+                    My main concern about AI is how it will affect people's jobs. Many people worry their work will be automated, and I want to learn how realistic that fear is and how workers can be supported as these tools spread.
+                    The course objective I am most curious about is machine learning fundamentals, because I want to understand how models are designed and structured, not just what they can do.
+                    Outside of class, I work as a cloud engineer at Medical Guardian, where I see firsthand how the cloud systems that support modern applications, including AI, are built and deployed.
+                </p>
+            </div>
+        </div>
     </main>
 
     <script>
