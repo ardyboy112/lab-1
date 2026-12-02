@@ -162,6 +162,29 @@
         .about-text p:first-child {
             margin-top: 0;
         }
+        .tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 25px;
+        }
+
+        .tag {
+            padding: 8px 20px;
+            background: #1f1f24;
+            color: #e4e4e7;
+            text-decoration: none;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            font-size: 0.8em;
+            clip-path: polygon(12px 0, 100% 0, calc(100% - 12px) 100%, 0 100%);
+            transition: background 0.25s, color 0.25s;
+        }
+
+        a.tag:hover {
+            background: #e5e7eb;
+            color: #0a0a0c;
+        }
     </style>
 </head>
 
@@ -197,6 +220,13 @@
                     The course objective I am most curious about is machine learning fundamentals, because I want to understand how models are designed and structured, not just what they can do.
                     Outside of class, I work as a cloud engineer at Medical Guardian, where I see firsthand how the cloud systems that support modern applications, including AI, are built and deployed.
                 </p>
+
+                <div class="tags">
+                    <span class="tag">Azure</span>
+                    <span class="tag">Terraform</span>
+                    <a class="tag" href="https://github.com/ardyboy112" target="_blank" rel="noopener">GitHub</a>
+                    <a class="tag" href="https://www.linkedin.com/in/aadityarameshatdrexel/" target="_blank" rel="noopener">LinkedIn</a>
+                </div>
             </div>
         </div>
     </main>
