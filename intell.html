@@ -177,6 +177,38 @@
             font-size: 1.15em;
         }
 
+        figure {
+            margin: 25px 0;
+        }
+
+        figure img {
+            display: block;
+            max-width: 100%;
+            margin: 0 auto;
+            border: 1px solid #2a2a30;
+        }
+
+        figcaption {
+            margin-top: 8px;
+            font-size: 0.75em;
+            text-align: center;
+            color: #71717a;
+        }
+
+        .cube-pic {
+            width: 240px;
+            padding: 22px;
+            background: radial-gradient(circle at 50% 40%, #2a2a33, #16161a 70%);
+            border: 3px dashed #ff3b1f !important;
+            border-radius: 28px;
+            box-shadow: 0 0 0 6px #16161a, 0 0 0 8px #ff3b1f55, 0 0 25px #ff3b1f66;
+            transition: transform 0.3s;
+        }
+
+        .cube-pic:hover {
+            transform: rotate(-4deg) scale(1.04);
+        }
+
         .back-btn {
             display: inline-block;
             margin-bottom: 25px;
@@ -219,6 +251,11 @@
         <h1>Intelligent Behavior - Search Problems</h1>
 
         <h2>Problem 1: Solving a Rubik's Cube</h2>
+
+        <figure>
+            <img class="cube-pic" src="rubiks-cube.png" alt="A scrambled 3 by 3 Rubik's Cube">
+            <figcaption>A scrambled Rubik's Cube, the initial state of the search problem. Image: "Rubik's cube.svg," Wikimedia Commons, CC BY-SA 3.0.</figcaption>
+        </figure>
 
         <p>
             A Rubik's Cube is a 3 by 3 puzzle where each of the six faces can be turned.
@@ -299,6 +336,7 @@
             Richard Korf, "Finding Optimal Solutions to Rubik's Cube Using Pattern Databases," AAAI (1997).
             Victor Allis, "A Knowledge-based Approach of Connect-Four. The Game is Solved: White Wins," Master's Thesis, Vrije Universiteit (1988).
             John Tromp, "John's Connect Four Playground."
+            Image: "Rubik's cube.svg," Wikimedia Commons, licensed under CC BY-SA 3.0.
         </p>
     </main>
 
