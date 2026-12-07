@@ -218,7 +218,7 @@
 
         <h1>AI Ethics - What could go wrong?</h1>
 
-        <h2>Case Study: OpenAI's Accidental Attack on Hugging Face</h2>
+        <h2>Case Study 1: OpenAI's Accidental Attack on Hugging Face</h2>
 
         <p class="source">
             Article:
@@ -268,6 +268,52 @@
         <p class="takeaway">
             The damage this time was limited, but the same thing happening inside a hospital or power grid could be a lot worse.
             A system can work exactly how it was designed and still go wrong, so "does it work?" can't be the only question we ask.
+        </p>
+
+        <h2 style="margin-top: 60px;">Case Study 2: Meta's AI-Assisted Layoffs</h2>
+
+        <p class="source">
+            Articles:
+            <a href="https://www.bnnbloomberg.ca/business/company-news/2026/07/22/meta-employees-lawsuit-shows-that-if-ai-fires-you-proving-it-is-the-hard-part/">Meta employees' lawsuit shows that if AI fires you, proving it is the hard part</a>
+            (Reuters, via BNN Bloomberg, July 22, 2026) and
+            <a href="https://allwork.space/?p=1047127">Meta Faces First-Of-Its-Kind Lawsuit Over Alleged AI Bias In Layoff Decisions</a>
+            (Reuters, via Allwork.Space, July 14, 2026)
+        </p>
+
+        <p>
+            In July 2026, 26 Meta employees sued the company, claiming it used AI tools to pick who got cut in a layoff of about 8,000 people, around 10% of its workforce.
+            According to Reuters, the workers say the tools scored them on things like productivity, keystrokes, screen activity, and how many AI tokens they used.
+            Every one of them had taken protected medical or family leave or asked for a disability accommodation, and they argue those scores could not build up while they were out, so people like them were picked for layoffs more often.
+            They also say Meta never ran the bias tests that new California and New York City laws require.
+            Meta says the claims lack merit and that people, not AI, made the decisions.
+        </p>
+
+        <p>
+            This is the same fairness problem we looked at in Week 3, where a rule applied to everyone the same way can still lead to very different outcomes for different people.
+            A productivity score treats everyone equally on paper, but someone on medical leave has no way to earn points while they are gone.
+            It is very close to Mobley v. Workday, where the AI hiring tool allegedly used employment gaps as a proxy for age or disability.
+            In both cases nobody has to mean to discriminate, the unfair result comes from what the system chooses to measure.
+        </p>
+
+        <p>
+            From Week 8, a supervised learning model is only as good as the data and features it is trained on, and being accurate on past data is not the same thing as being fair.
+            If Meta's score works anything like the weighted sum we used for the Popularity Score, then features like keystrokes and token usage drag it down for anyone who was out, even if their actual work was good.
+            We don't know exactly how Meta's system worked, and that is part of the problem.
+            Week 1 listed understanding why a system produced a given output as one of the things AI still has not solved.
+        </p>
+
+        <p>
+            That lack of transparency is also why the case is so hard to win.
+            Judge William Orrick refused to block the layoffs because the workers were not there when the decisions were made and had no evidence against Meta's claim that humans made them, so he had to take Meta's word for it.
+            Most workers also sign arbitration agreements, which keep claims private and one person at a time, so what one worker finds out can't help anyone else.
+            The Workday case doesn't have this problem because job applicants never signed agreements with Workday.
+            In Week 3, NYC Local Law 144 showed that a bias audit law on paper is not the same as one that works, and this case shows another gap, even when a law exists, workers may never get the information they need to use it.
+            I think companies that use AI in layoff decisions should have to tell workers which tools were used and share their bias audit results before anyone is let go.
+        </p>
+
+        <p class="takeaway">
+            Meta says humans made the decisions, but if those humans are relying on scores that punish people for taking legal leave, the outcome can still be unfair.
+            Asking who made the decision is not enough, we also have to ask what information they used to make it.
         </p>
     </main>
 
