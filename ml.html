@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>ML Fundamentals - Deep Dive Into Learning Paradigms</title>
+    <title>ML Fundamentals - Learning Paradigms</title>
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -142,7 +142,6 @@
             margin-bottom: 30px;
             font-size: 1.5em;
             line-height: 1.5;
-            background-size: 100% 1.5em;
         }
 
         main h2 {
@@ -177,6 +176,31 @@
             color: #e4e4e7;
             font-size: 1.15em;
         }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 25px 0;
+            font-size: 0.8em;
+        }
+
+        th, td {
+            padding: 10px 12px;
+            border: 1px solid #2a2a30;
+            text-align: left;
+            vertical-align: top;
+        }
+
+        th {
+            background: #1f1f24;
+            color: #e4e4e7;
+            font-weight: 500;
+        }
+
+        td:first-child {
+            color: #ff3b1f;
+        }
+
         .back-btn {
             display: inline-block;
             margin-bottom: 25px;
@@ -216,7 +240,143 @@
     <main>
         <a href="index.html" class="back-btn">&larr; Back</a>
 
-        <h1>ML Fundamentals - Deep Dive Into Learning Paradigms</h1>
+        <h1>ML Fundamentals - Learning Paradigms</h1>
+
+        <h2>Entry 1: How Gmail Uses Machine Learning to Catch Spam</h2>
+
+        <p>
+            In February 2019, Neil Kumaran, a product manager on Gmail's security team, wrote a Google blog post about how Gmail fights spam.
+            Gmail had about 1.5 billion people using it every month, and its existing machine learning models and rule-based filters were already keeping more than 99.9% of spam, phishing, and malware out of inboxes.
+            Google then added new protections built with TensorFlow, its open-source machine learning framework, and said this let Gmail block around 100 million more spam messages every day.
+            The new protections caught types of spam that used to be hard to detect, like messages where the text is hidden inside an image, emails with hidden embedded content, and messages from newly created domains that slip a small amount of spam in with normal traffic.
+        </p>
+        <p>
+            Spam filtering is a supervised learning problem.
+            The system learns from examples where the right answer is already known, so it can predict the answer for brand-new emails.
+            The target is a category, spam or not spam, which makes it a classification problem instead of a regression problem, which would predict a number.
+            The post explains that one spammy trait does not prove an email is spam, so the models weigh thousands of signals from each email together.
+            Those signals are the features.
+            This matches what happens with a decision tree.
+            If there are 10 training emails, 4 spam and 6 not spam, the Gini impurity is 1 - (0.4)^2 - (0.6)^2 = 0.48.
+            Splitting on "has a link" might put 4 spam and 1 not spam on one side, with a Gini impurity of 0.32, and 5 not spam on the other side, with a Gini impurity of 0.
+            The split helps, dropping the weighted impurity to 0.16, but the link branch is still mixed, so one feature is not enough and the tree has to keep splitting on more features, which is recursive partitioning.
+            A model that adds up thousands of features as a weighted sum, with the weights found by gradient descent, is doing the same thing on a much bigger scale.
+        </p>
+        <p>
+            The post also says machine learning can find patterns that people writing rules would miss.
+            That is the main reason to learn from data instead of following fixed rules.
+            Rules are like the expert systems from the 1980s, they only work for the cases someone thought of, and spammers keep changing their tricks to get around them.
+            The three new kinds of spam Google listed are all ways of looking different from the emails a filter has seen before.
+            This is why overfitting matters here.
+            A model that memorized the exact words in old spam could score perfectly on its training data and still miss an image with the text hidden inside it.
+            The goal is to do well on brand-new emails, and the post mentions Google using TensorBoard to monitor training and evaluate its models.
+        </p>
+        <p>
+            Picking the post apart, a few things are left out.
+            First, it never says where the labeled examples come from.
+            Supervised learning needs correct answers to learn from, and the "report spam" button seems like an obvious source, but the post does not actually say that, so it is only a guess.
+            Second, it says protections can be personalized, because a newsletter one person wants might be spam to someone else.
+            That means the "correct" label is not the same for everyone, which makes supervised learning harder, since the model is learning from labels that people disagree on.
+            Third, the 99.9% number sounds almost perfect, but Gmail handles so much email that the last 0.1% is still a huge amount, and it is the hardest spam to catch.
+            The post also only reports how much spam got blocked, and it says nothing about how many real emails got sent to spam by mistake, so it does not show the whole picture of how accurate the filter is.
+            It is also a company blog post announcing its own product, so it is written to make Gmail look good.
+        </p>
+        <p>
+            Unsupervised learning could help with some of this but could not replace it.
+            K-means could group emails by their features without any labels, and spam from a new domain mixed into normal traffic might show up as a small cluster or as an anomaly far from every centroid.
+            But K-means could never say which group is spam, because it only knows which emails are similar to each other.
+            That is the main difference between the two, supervised learning predicts an answer that someone already defined, while unsupervised learning finds structure that nobody labeled.
+        </p>
+
+        <h2 style="margin-top: 50px;">Entry 2: Teaching a Roomba with Reinforcement Learning</h2>
+
+        <p>
+            In 2022, Robert Chuchro from Stanford posted a paper on arXiv called "Simulating Coverage Path Planning with Roomba."
+            Coverage path planning means visiting every open spot in an area that has obstacles, which is exactly what a robot vacuum has to do.
+            In the paper, a simulated Roomba is put in a room it has never seen, divided into a grid where each cell is the size of the robot.
+            At the start, it only knows the cell it is on, and it only finds out a cell is blocked by bumping into it.
+            It can drive forward, turn left, or turn right, each move takes one time step, and a run ends after 1800 steps.
+        </p>
+        <p>
+            This is a reinforcement learning problem.
+            Supervised learning would need a labeled correct move for every situation, and nobody has that for rooms the robot has never seen.
+            Instead, the agent learns through trial and error and rewards.
+            The reward is +1 for driving into a cell it has not visited yet, -1 for hitting an obstacle, and 0 for anything else.
+            The state is what the robot knows, a 9 by 9 view of the cells around it, each marked as unseen, empty, obstacle, or base, plus how much time has passed.
+            Over time, the agent learns a policy, which is the action it picks in each state.
+            This is also why search alone does not work well here.
+            Search algorithms like A* assume the map is known ahead of time, but this robot has to act without knowing where the walls are.
+        </p>
+        <p>
+            Chuchro used a Deep Q-Network, or DQN, which is Q-learning with a neural network instead of a table.
+            Q-learning keeps an estimate of how good each action is in each state, and updates it after every reward with Q(s,a) = Q(s,a) + α[R + γ max Q(s',a') - Q(s,a)].
+            A table would not work here, because there are too many possible 9 by 9 views to give each one its own row.
+            So the network takes in the robot's view and outputs three Q-values, one for each action, the same idea DeepMind used to play Atari games from raw pixels.
+            Exploration was also important.
+            The chance of taking a random action started at 1, meaning completely random, and slowly decreased, but it went up and down in waves so the robot would keep trying new things instead of getting stuck.
+            The paper found coverage was better when the robot kept a small chance of exploring instead of none, which shows the balance between exploring and exploiting.
+            Every training run also used a brand-new random room, so the robot could not just memorize one layout, which is the same idea as testing a model on new data to avoid overfitting.
+        </p>
+        <p>
+            The results show how hard this is.
+            The regular Roomba algorithm, which spirals outward, follows walls, and turns randomly, covered about 96% of the open space but had 268 collisions.
+            The DQN versions only covered between 55% and 74% of the space, but had far fewer collisions, between 32 and 64.
+            So the DQN learned to avoid obstacles, but it got more careful and covered less ground.
+            My guess is that this comes from the reward design, since a collision costs as much as a new cell is worth, but the paper does not test that.
+        </p>
+        <p>
+            Picking the paper apart, the comparison is not fully fair.
+            The Roomba baseline was run over 10,000 episodes, but the DQN was only trained for 800, and the author admits the learning curves had not leveled off and that it would need thousands of episodes.
+            The text says the DQN reached over 80% coverage at one point, but the best result in the table is 74%, which is a small inconsistency.
+            It is also a preprint on arXiv, so it was not necessarily peer reviewed, and the author calls the results preliminary.
+            The most interesting part is the conclusion, where the author suggests combining search with learning would probably work better than learning alone.
+            That is the same idea that made AlphaGo work, where tree search was combined with neural networks that learned how good each position was.
+        </p>
+        <p>
+            Unsupervised learning could also help once the robot has mapped a room.
+            K-means could group the open cells into clusters that roughly match separate areas of the room, without anyone labeling them, and the robot could clean one cluster at a time.
+            The table below shows how the three paradigms compare.
+        </p>
+
+        <table>
+            <tr>
+                <th>Paradigm</th>
+                <th>What data it learns from</th>
+                <th>What feedback it gets</th>
+                <th>What it produces</th>
+                <th>Algorithms</th>
+                <th>Example from this page</th>
+            </tr>
+            <tr>
+                <td>Supervised</td>
+                <td>Labeled examples with the correct answer</td>
+                <td>Error between its prediction and the label</td>
+                <td>A prediction, a number (regression) or a category (classification)</td>
+                <td>Linear regression, decision trees</td>
+                <td>Gmail spam filter</td>
+            </tr>
+            <tr>
+                <td>Unsupervised</td>
+                <td>Unlabeled data, features only</td>
+                <td>No answer key, only distance and similarity</td>
+                <td>Groups and structure in the data</td>
+                <td>K-means, agglomerative clustering</td>
+                <td>Grouping emails, splitting a mapped room into areas</td>
+            </tr>
+            <tr>
+                <td>Reinforcement</td>
+                <td>Its own experience from taking actions</td>
+                <td>Rewards after each action</td>
+                <td>A policy, the best action in each state</td>
+                <td>Q-learning, DQN</td>
+                <td>Chuchro's simulated Roomba (DQN)</td>
+            </tr>
+        </table>
+
+        <p class="source">
+            Sources: Neil Kumaran, "Spam does not bring us joy, ridding Gmail of 100 million more spam messages with TensorFlow," Google Workspace Blog (February 6, 2019).
+            Robert Chuchro, "Simulating Coverage Path Planning with Roomba," arXiv:2210.04988 (October 10, 2022).
+        </p>
     </main>
 
     <script>
