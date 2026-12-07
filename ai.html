@@ -184,6 +184,25 @@
         .field a:hover {
             color: #ff3b1f;
         }
+
+        .back-btn {
+            display: inline-block;
+            margin-bottom: 25px;
+            padding: 8px 20px;
+            background: #1f1f24;
+            color: #e4e4e7;
+            text-decoration: none;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            font-size: 0.8em;
+            clip-path: polygon(12px 0, 100% 0, calc(100% - 12px) 100%, 0 100%);
+            transition: background 0.25s, color 0.25s;
+        }
+
+        .back-btn:hover {
+            background: #ff3b1f;
+            color: #0a0a0c;
+        }
     </style>
 </head>
 
@@ -203,6 +222,8 @@
     </header>
 
     <main>
+        <a href="index.html" class="back-btn">&larr; Back</a>
+
         <h1>Entries</h1>
 
         <!-- Entry 1 -->
@@ -241,7 +262,7 @@
 
     <script>
         const hero = document.querySelector(".hero");
-        document.querySelectorAll("nav a").forEach(function (link) {
+        document.querySelectorAll("nav a, .back-btn").forEach(function (link) {
             link.addEventListener("click", function (event) {
                 event.preventDefault();
                 hero.classList.add("driving");
