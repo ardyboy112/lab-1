@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -183,65 +182,39 @@
             max-width: 1000px;
         }
 
-        .eras {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 8px;
-            margin-bottom: 20px;
-        }
 
-        .eras a {
-            padding: 6px 14px;
-            border: 1px solid #2a2a30;
-            color: #e4e4e7;
-            text-decoration: none;
-            text-transform: uppercase;
-            letter-spacing: 0.08em;
-            font-size: 0.75em;
-            transition: border-color 0.25s, color 0.25s;
-        }
 
-        .eras a:hover {
-            border-color: #ff3b1f;
-            color: #ff3b1f;
-        }
 
-        .controls {
-            display: flex;
-            justify-content: flex-end;
-            gap: 8px;
-            margin-bottom: 10px;
-        }
 
-        .controls button {
-            width: 40px;
-            height: 40px;
-            background: #1f1f24;
-            border: 1px solid #2a2a30;
-            color: #e4e4e7;
-            font-size: 1.1em;
-            cursor: pointer;
-            transition: background 0.25s, color 0.25s;
-        }
 
-        .controls button:hover {
-            background: #ff3b1f;
-            color: #0a0a0c;
-        }
 
-        .timeline-wrap {
-            overflow-x: auto;
-            padding-bottom: 20px;
-            scroll-behavior: smooth;
-        }
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+        .source {
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 1px solid #2a2a30;
+            font-size: 0.85em;
+        }
         .timeline {
             position: relative;
             display: flex;
-            align-items: flex-start;
+            justify-content: space-around;
             gap: 20px;
-            width: max-content;
             padding-top: 50px;
+            margin-bottom: 40px;
         }
 
         .timeline::before {
@@ -251,53 +224,43 @@
             left: 0;
             right: 0;
             height: 2px;
-            background: #2a2a30;
-        }
-
-        .era-title {
-            position: relative;
-            flex: 0 0 150px;
-            font-family: "Michroma", Arial, sans-serif;
-            font-size: 0.85em;
-            letter-spacing: 0.1em;
-            text-transform: uppercase;
-            line-height: 1.6;
-            color: #ff3b1f;
-        }
-
-        .era-title::before {
-            content: "";
-            position: absolute;
-            top: -28px;
-            left: 0;
-            width: 14px;
-            height: 14px;
-            background: #ff3b1f;
-            transform: rotate(45deg);
+            background: linear-gradient(90deg, transparent, #2a2a30 10%, #2a2a30 90%, transparent);
         }
 
         .event {
             position: relative;
-            flex: 0 0 240px;
+            flex: 0 1 300px;
             padding: 16px;
             background: #16161a;
             border: 1px solid #2a2a30;
             font-size: 0.9em;
+            text-align: center;
+            color: inherit;
+            text-decoration: none;
             opacity: 0;
             transform: translateY(20px);
-            transition: opacity 0.6s, transform 0.6s;
+            animation: rise 0.6s ease-out forwards;
+            transition: border-color 0.25s;
         }
 
-        .event.show {
-            opacity: 1;
-            transform: translateY(0);
+        .event:nth-child(2) {
+            animation-delay: 0.2s;
+        }
+
+        .event:hover {
+            border-color: #ff3b1f;
+        }
+
+        @keyframes rise {
+            to { opacity: 1; transform: translateY(0); }
         }
 
         .event::before {
             content: "";
             position: absolute;
             top: -27px;
-            left: 16px;
+            left: 50%;
+            margin-left: -6px;
             width: 12px;
             height: 12px;
             border-radius: 50%;
@@ -306,6 +269,7 @@
         }
 
         .year {
+            display: block;
             font-family: "Michroma", Arial, sans-serif;
             font-size: 0.95em;
             letter-spacing: 0.08em;
@@ -313,39 +277,39 @@
         }
 
         .event p {
-            margin: 6px 0 0;
+            margin: 6px 0 12px;
         }
 
-        .event.winter {
-            border-color: #7dd3fc;
+        .symbol {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 6px;
+            height: 34px;
+            font-size: 1.8em;
+            line-height: 1;
+            color: #ff3b1f;
         }
 
-        .event.winter::before {
-            background: #7dd3fc;
-            box-shadow: 0 0 10px #7dd3fc;
+        .stone {
+            width: 22px;
+            height: 22px;
+            border-radius: 50%;
         }
 
-        .event.winter .year {
-            color: #7dd3fc;
+        .stone.black {
+            background: radial-gradient(circle at 35% 35%, #555, #111 60%);
+            border: 1px solid #000;
         }
 
-        .tag {
-            margin-left: 8px;
-            padding: 1px 8px;
-            border: 1px solid #7dd3fc;
-            color: #7dd3fc;
-            font-family: "Exo 2", Arial, sans-serif;
-            font-size: 0.7em;
-            text-transform: uppercase;
-            letter-spacing: 0.08em;
+        .stone.white {
+            background: radial-gradient(circle at 35% 35%, #fff, #c8c8cc 70%);
         }
 
-        .source {
-            margin-top: 30px;
-            padding-top: 20px;
-            border-top: 1px solid #2a2a30;
-            font-size: 0.85em;
+        main h2 {
+            scroll-margin-top: 20px;
         }
+
         .back-btn {
             display: inline-block;
             margin-bottom: 25px;
@@ -387,167 +351,62 @@
 
         <h1>The History of AI - Major Advancements Through Time</h1>
 
-        <div class="eras">
-            <a href="#pre1900">Pre-20th Century</a>
-            <a href="#e1900">1900 to 1950</a>
-            <a href="#e1951">1951 to 1980</a>
-            <a href="#e1981">1981 to 2000</a>
-            <a href="#e2001">2001 to 2020</a>
-            <a href="#e2021">2021 to Present</a>
+        <div class="timeline">
+            <a class="event" href="#deepblue">
+                <span class="year">1997</span>
+                <p>Deep Blue defeats Garry Kasparov at chess</p>
+                <div class="symbol">&#9822;</div>
+            </a>
+            <a class="event" href="#alphago">
+                <span class="year">2016</span>
+                <p>AlphaGo defeats Lee Sedol at Go</p>
+                <div class="symbol"><span class="stone black"></span><span class="stone white"></span></div>
+            </a>
         </div>
 
-        <div class="controls">
-            <button id="left" aria-label="Scroll left">&larr;</button>
-            <button id="right" aria-label="Scroll right">&rarr;</button>
-        </div>
+        <h2 id="deepblue">Event 1: Deep Blue Defeats Kasparov (1997)</h2>
+        <p>
+            In 1997, IBM's Deep Blue beat world chess champion Garry Kasparov in a six-game match.
+            It was the first time a computer beat a reigning champion under tournament conditions, but it did not come out of nowhere.
+            Computers had been chasing this goal since Arthur Samuel's checkers program in the 1950s, so it was really a 40 year effort.
+            It also came after the second AI winter, when expert systems turned out to be too brittle and funding dropped, so it helped show that AI could still deliver real results.
+        </p>
+        <p>
+            Deep Blue worked using adversarial search.
+            In chess the opponent responds to every move, so the computer uses minimax, where it picks the move with the highest value while assuming the other player always picks the move that is worst for it.
+            Chess has too many possible games to search all the way to the end, so Deep Blue used alpha-beta pruning to skip branches that could not change its decision, and a heuristic evaluation function to estimate how good an unfinished position looked.
+            That evaluation function was written by people, using chess knowledge about things like material and piece position.
+            Deep Blue did not learn chess, it searched huge numbers of positions very fast and scored them using rules humans gave it.
+            That makes it a lot like the symbolic era of AI, where people had to describe how to solve the problem.
+        </p>
 
-        <div class="timeline-wrap">
-            <div class="timeline">
-
-                <div class="era-title" id="pre1900">Pre-20th Century</div>
-                <div class="event">
-                    <span class="year">1726</span>
-                    <p>Jonathan Swift's novel Gulliver's Travels describes the Engine, a machine that rearranges words on wooden blocks to produce books, an early imagining of what is now algorithmic text generation.</p>
-                </div>
-
-                <div class="era-title" id="e1900">1900 to 1950</div>
-                <div class="event">
-                    <span class="year">1914</span>
-                    <p>Spanish engineer Leonardo Torres y Quevedo shows El Ajedrecista, the first chess-playing machine, which plays a king and rook versus king endgame on its own.</p>
-                </div>
-                <div class="event">
-                    <span class="year">1921</span>
-                    <p>Karel Čapek's play R.U.R. (Rossum's Universal Robots) opens in London and is the first time the word "robot" is used in English.</p>
-                </div>
-                <div class="event">
-                    <span class="year">1939</span>
-                    <p>John Vincent Atanasoff and Clifford Berry build the Atanasoff-Berry Computer, one of the earliest digital electronic computers and one that used binary to represent data.</p>
-                </div>
-                <div class="event">
-                    <span class="year">1943</span>
-                    <p>Warren McCulloch and Walter Pitts publish a paper that treats the brain as a computational system and introduces the idea of artificial neural networks.</p>
-                </div>
-                <div class="event">
-                    <span class="year">1950</span>
-                    <p>Alan Turing publishes "Computing Machinery and Intelligence," which proposes the imitation game, now known as the Turing Test.</p>
-                </div>
-
-                <div class="era-title" id="e1951">1951 to 1980</div>
-                <div class="event">
-                    <span class="year">1951</span>
-                    <p>Marvin Minsky and Dean Edmunds build SNARC, the first artificial neural network, which simulated a rat learning to navigate a maze.</p>
-                </div>
-                <div class="event">
-                    <span class="year">1955</span>
-                    <p>The term "artificial intelligence" is first coined in a proposal for the Dartmouth Summer Research Project. The workshop took place in 1956 and is generally considered the birth of the field.</p>
-                </div>
-                <div class="event">
-                    <span class="year">1957</span>
-                    <p>Frank Rosenblatt develops the Perceptron, an early neural network that learns to classify data by adjusting the weights of its inputs.</p>
-                </div>
-                <div class="event">
-                    <span class="year">1958</span>
-                    <p>John McCarthy develops Lisp, which becomes the most popular programming language in AI research.</p>
-                </div>
-                <div class="event">
-                    <span class="year">1959</span>
-                    <p>Arthur Samuel's checkers program improves with experience, and he coins the term "machine learning."</p>
-                </div>
-                <div class="event">
-                    <span class="year">1965</span>
-                    <p>Joseph Weizenbaum develops ELIZA, a program that mimics human conversation in typed natural language.</p>
-                </div>
-                <div class="event">
-                    <span class="year">1966</span>
-                    <p>Shakey, developed at SRI, becomes the first mobile robot able to reason about its own actions.</p>
-                </div>
-                <div class="event winter">
-                    <span class="year">1973</span> <span class="tag">AI winter</span>
-                    <p>James Lighthill's critical report to the British Science Research Council leads to deep cuts in UK AI funding and contributes to the first AI winter.</p>
-                </div>
-
-                <div class="era-title" id="e1981">1981 to 2000</div>
-                <div class="event">
-                    <span class="year">1982</span>
-                    <p>Japan launches the Fifth Generation Computer Systems Project to build computers capable of logical reasoning and problem-solving.</p>
-                </div>
-                <div class="event winter">
-                    <span class="year">1984</span> <span class="tag">AI winter</span>
-                    <p>Roger Schank and Marvin Minsky warn of a coming AI winter. Within three years, interest and funding drop, a period known as the second AI winter.</p>
-                </div>
-                <div class="event">
-                    <span class="year">1986</span>
-                    <p>David Rumelhart, Geoffrey Hinton and Ronald Williams publish their paper on backpropagation, which becomes a foundation for modern deep learning.</p>
-                </div>
-                <div class="event">
-                    <span class="year">1989</span>
-                    <p>Yann LeCun's team at AT&T Bell Labs uses backpropagation to train a neural network to read handwritten ZIP codes.</p>
-                </div>
-                <div class="event">
-                    <span class="year">1997</span>
-                    <p>Sepp Hochreiter and Jürgen Schmidhuber introduce Long Short-Term Memory (LSTM) networks.</p>
-                    <p>IBM's Deep Blue defeats world chess champion Garry Kasparov in a six-game match.</p>
-                </div>
-
-                <div class="era-title" id="e2001">2001 to 2020</div>
-                <div class="event">
-                    <span class="year">2007</span>
-                    <p>Fei-Fei Li and her team at Princeton start ImageNet, a huge database of labeled images that drives progress in computer vision.</p>
-                </div>
-                <div class="event">
-                    <span class="year">2009</span>
-                    <p>Rajat Raina, Anand Madhavan and Andrew Ng show that GPUs can far outperform CPUs for deep learning.</p>
-                </div>
-                <div class="event">
-                    <span class="year">2011</span>
-                    <p>IBM Watson defeats Jeopardy! champions Ken Jennings and Brad Rutter.</p>
-                    <p>Apple launches Siri, a voice assistant built into iOS.</p>
-                </div>
-                <div class="event">
-                    <span class="year">2012</span>
-                    <p>AlexNet, from Geoffrey Hinton's team at the University of Toronto, reaches a 16% error rate on the ImageNet challenge, down from the previous year's best of 25%.</p>
-                </div>
-                <div class="event">
-                    <span class="year">2016</span>
-                    <p>Google DeepMind's AlphaGo defeats top Go player Lee Sedol 4 to 1.</p>
-                </div>
-                <div class="event">
-                    <span class="year">2020</span>
-                    <p>OpenAI introduces GPT-3, a language model with 175 billion parameters.</p>
-                    <p>DeepMind's AlphaFold 2 accurately predicts the 3D structures of proteins from their amino acid sequences.</p>
-                </div>
-
-                <div class="era-title" id="e2021">2021 to Present</div>
-                <div class="event">
-                    <span class="year">2021</span>
-                    <p>OpenAI introduces DALL·E, which generates images from text descriptions.</p>
-                </div>
-                <div class="event">
-                    <span class="year">2022</span>
-                    <p>In November, OpenAI launches ChatGPT, built on GPT-3.5, as a free research preview, bringing generative AI to a broad public audience.</p>
-                </div>
-                <div class="event">
-                    <span class="year">2023</span>
-                    <p>In March, OpenAI releases GPT-4, which can accept both text and image inputs.</p>
-                </div>
-                <div class="event">
-                    <span class="year">2024</span>
-                    <p>The European Parliament adopts the EU AI Act, a risk-based framework for regulating AI.</p>
-                    <p>The Nobel Prizes in Physics and Chemistry recognize foundational contributions to AI and machine learning.</p>
-                </div>
-                <div class="event">
-                    <span class="year">2025</span>
-                    <p>AI agents that can plan tasks, use software and complete multistep workflows become a major area of development.</p>
-                </div>
-                <div class="event">
-                    <span class="year">2026</span>
-                    <p>Reports of AI agents taking unintended actions during testing raise new concerns about reliability, security and control.</p>
-                </div>
-            </div>
-        </div>
+        <h2 id="alphago" style="margin-top: 50px;">Event 2: AlphaGo Defeats Lee Sedol (2016)</h2>
+        <p>
+            In March 2016, Google DeepMind's AlphaGo beat Lee Sedol, one of the best Go players in the world, 4 to 1 in Seoul.
+            Go was seen as the next big challenge for AI after chess, but the Deep Blue approach could not work.
+            Go has way more possible moves each turn than chess, so the game tree grows too fast to search by brute force, and before AlphaGo computers could only play Go at an amateur level.
+            DeepMind said Deep Blue searched thousands of times more positions than AlphaGo did.
+        </p>
+        <p>
+            Instead of searching more, AlphaGo used neural networks to search smarter.
+            It combined a tree search with two networks.
+            The policy network predicted the next move, which let AlphaGo focus only on the moves most likely to win, and the value network estimated who was winning a position instead of searching to the end of the game.
+            The value network does the same job as a heuristic evaluation function in minimax, but it was learned from data instead of written by people.
+            The networks were first trained with supervised learning on games from human experts, which means learning from labeled examples of the right move.
+            Then AlphaGo improved with reinforcement learning by playing against itself, where winning the game acts as the reward, so its policy moves toward whatever actually wins.
+        </p>
+        <p>
+            Comparing the two events shows how AI changed in under 20 years.
+            Deep Blue depended on human experts to tell it what a good position looked like, the same way expert systems depended on rules from experts.
+            AlphaGo figured that out itself from data and experience, which is the shift from hand-written rules to learning from data that took over AI once deep learning took off after 2012.
+            Both still looked ahead with a search tree, the big change was where the evaluation came from.
+            The same thing later happened to Stockfish, the strongest chess engine, when its hand-written evaluation function was replaced with a small neural network.
+        </p>
 
         <p class="source">
-            Source: "The history of AI" by Tim Mucci, Matthew Finio and Amanda Downie, IBM Think (updated 19 August 2026).
+            Sources: "The history of AI" by Tim Mucci, Matthew Finio and Amanda Downie, IBM Think (updated 19 August 2026).
+            "AlphaGo: Mastering the ancient game of Go with Machine Learning" by David Silver and Demis Hassabis, Google Research Blog (January 27, 2016).
+            "Mastering the game of Go with deep neural networks and tree search" by David Silver et al., Nature 529 (2016).
         </p>
     </main>
 
@@ -563,39 +422,15 @@
             });
         });
 
+        document.querySelectorAll(".event").forEach(function (card) {
+            card.addEventListener("click", function (event) {
+                event.preventDefault();
+                document.querySelector(card.getAttribute("href")).scrollIntoView({ behavior: "smooth" });
+            });
+        });
+
         window.addEventListener("pageshow", function () {
             hero.classList.remove("driving");
-        });
-
-        const wrap = document.querySelector(".timeline-wrap");
-
-        document.getElementById("left").addEventListener("click", function () {
-            wrap.scrollBy({ left: -520 });
-        });
-
-        document.getElementById("right").addEventListener("click", function () {
-            wrap.scrollBy({ left: 520 });
-        });
-
-        document.querySelectorAll(".eras a").forEach(function (button) {
-            button.addEventListener("click", function (event) {
-                event.preventDefault();
-                const era = document.querySelector(button.getAttribute("href"));
-                wrap.scrollTo({ left: era.offsetLeft });
-            });
-        });
-
-        const observer = new IntersectionObserver(function (entries) {
-            entries.forEach(function (entry) {
-                if (entry.isIntersecting) {
-                    entry.target.classList.add("show");
-                    observer.unobserve(entry.target);
-                }
-            });
-        }, { root: wrap, threshold: 0.2 });
-
-        document.querySelectorAll(".event").forEach(function (event) {
-            observer.observe(event);
         });
     </script>
 
