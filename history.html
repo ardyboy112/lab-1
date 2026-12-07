@@ -388,6 +388,15 @@
             So it did not get smarter about which positions to look at the way a heuristic helps A* stay pointed at the goal, it mostly just looked at a lot more of them.
         </p>
         <p>
+            The match also showed how hard it is to understand why an AI system does what it does.
+            In the first game of the rematch, a bug in Deep Blue's code sent it into a loop on move 44, and it got out by playing a randomly chosen legal move.
+            Kasparov did not know about the bug, so he had no way of knowing what was really behind the move.
+            After he lost, Kasparov suggested humans had helped Deep Blue during the games, and IBM denied it, saying people only changed the program between games, which the rules allowed.
+            Kasparov asked for another rematch, but IBM took Deep Blue apart and said no.
+            Even today, understanding why an AI system produced a given output is one of the biggest unsolved problems in AI, and here even the world champion could not tell what was behind a move.
+            IBM later used what it learned from Deep Blue's design in areas like financial modeling, where a computer also has to quickly compare a huge number of possible options.
+        </p>
+        <p>
             Deep Blue did not learn chess, it searched huge numbers of positions very fast and scored them using rules humans gave it.
             Every improvement between 1996 and 1997 came from people, the engineers rewrote the evaluation function and the grandmasters added more chess knowledge.
             It also could not do anything other than play chess.
@@ -397,6 +406,7 @@
         <h2 id="alphago" style="margin-top: 50px;">Event 2: AlphaGo Defeats Lee Sedol (2016)</h2>
         <p>
             In March 2016, Google DeepMind's AlphaGo beat Lee Sedol, one of the best Go players in the world, 4 to 1 in a five-game match in Seoul.
+            A few months before that, in October 2015, AlphaGo had already beaten European Go champion Fan Hui 5 to 0, which was the first time a computer beat a professional Go player without a handicap on a full-sized board.
             Go was seen as the next big challenge for AI after chess, but the Deep Blue approach could not work.
             Go has way more possible moves each turn than chess, so the game tree grows too fast to search by brute force, and before AlphaGo computers could only play Go at an amateur level.
             DeepMind said Deep Blue searched thousands of times more positions than AlphaGo did, and Google said the win came about a decade earlier than many people expected.
@@ -408,6 +418,13 @@
             The value network does the same job as a heuristic evaluation function in minimax, but it was learned from data instead of written by people.
             The networks were first trained with supervised learning on games from human experts, which means learning from labeled examples of the right move.
             Then AlphaGo improved with reinforcement learning by playing against itself, where winning the game acts as the reward, so its policy moves toward whatever actually wins.
+        </p>
+        <p>
+            A neural network is built from the same basic idea as linear regression, a weighted sum of inputs, but with many of them stacked layer after layer.
+            Each layer passes its results to the next one, so the network can pick up patterns on a Go board that are far too complicated to write down as rules.
+            The weights are found by training, where the network keeps adjusting them to shrink its error, the same idea as gradient descent.
+            This only became practical because of two things that built up in the 2000s and 2010s, huge amounts of data and GPUs that are very good at the math neural networks need.
+            AlphaGo came only four years after AlexNet showed that deep neural networks could beat every other approach at recognizing images, and it used the same foundation for a completely different task.
         </p>
         <p>
             Two moments from the match show what this looked like in practice.
@@ -437,6 +454,7 @@
             "Deep Blue," IBM History.
             "What we learned in Seoul with AlphaGo," Google Blog (March 2016).
             "Mastering the game of Go without human knowledge" by David Silver et al., Nature 550 (2017).
+            "Deep Blue (chess computer)," Wikipedia.
         </p>
     </main>
 
