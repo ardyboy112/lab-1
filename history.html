@@ -366,9 +366,12 @@
 
         <h2 id="deepblue">Event 1: Deep Blue Defeats Kasparov (1997)</h2>
         <p>
-            In 1997, IBM's Deep Blue beat world chess champion Garry Kasparov in a six-game match.
-            It was the first time a computer beat a reigning champion under tournament conditions, but it did not come out of nowhere.
-            Computers had been chasing this goal since Arthur Samuel's checkers program in the 1950s, so it was really a 40 year effort.
+            In 1997, IBM's Deep Blue beat world chess champion Garry Kasparov in a six-game match, and it was the first time a computer beat a reigning champion under tournament conditions.
+            It did not happen on the first try though.
+            Deep Blue first played Kasparov in Philadelphia in February 1996, and even though it won the first game, Kasparov came back and won the match 4 to 2.
+            IBM's team spent the next year improving it, giving it a stronger evaluation function, faster hardware, and more chess grandmasters to advise them.
+            In the May 1997 rematch in New York, Deep Blue won 3.5 to 2.5.
+            The bigger story goes back even further, computers had been chasing this goal since Arthur Samuel's checkers program in the 1950s, so it was really a 40 year effort.
             It also came after the second AI winter, when expert systems turned out to be too brittle and funding dropped, so it helped show that AI could still deliver real results.
         </p>
         <p>
@@ -376,16 +379,27 @@
             In chess the opponent responds to every move, so the computer uses minimax, where it picks the move with the highest value while assuming the other player always picks the move that is worst for it.
             Chess has too many possible games to search all the way to the end, so Deep Blue used alpha-beta pruning to skip branches that could not change its decision, and a heuristic evaluation function to estimate how good an unfinished position looked.
             That evaluation function was written by people, using chess knowledge about things like material and piece position.
+        </p>
+        <p>
+            The main problem Deep Blue had to deal with was size.
+            Even a simple map with only a few intersections can turn into a search tree with many more nodes, and chess has around 35 possible moves each turn, so the number of positions grows extremely fast with every move you look ahead.
+            Alpha-beta pruning cuts down how many branches need to be checked without changing the answer minimax would give, but Deep Blue's real answer to size was speed.
+            According to IBM, it could evaluate 200 million chess positions per second.
+            So it did not get smarter about which positions to look at the way a heuristic helps A* stay pointed at the goal, it mostly just looked at a lot more of them.
+        </p>
+        <p>
             Deep Blue did not learn chess, it searched huge numbers of positions very fast and scored them using rules humans gave it.
-            That makes it a lot like the symbolic era of AI, where people had to describe how to solve the problem.
+            Every improvement between 1996 and 1997 came from people, the engineers rewrote the evaluation function and the grandmasters added more chess knowledge.
+            It also could not do anything other than play chess.
+            That makes it a lot like the symbolic era of AI and the expert systems of the 1980s, where people had to describe how to solve the problem and the system only worked inside that one narrow area.
         </p>
 
         <h2 id="alphago" style="margin-top: 50px;">Event 2: AlphaGo Defeats Lee Sedol (2016)</h2>
         <p>
-            In March 2016, Google DeepMind's AlphaGo beat Lee Sedol, one of the best Go players in the world, 4 to 1 in Seoul.
+            In March 2016, Google DeepMind's AlphaGo beat Lee Sedol, one of the best Go players in the world, 4 to 1 in a five-game match in Seoul.
             Go was seen as the next big challenge for AI after chess, but the Deep Blue approach could not work.
             Go has way more possible moves each turn than chess, so the game tree grows too fast to search by brute force, and before AlphaGo computers could only play Go at an amateur level.
-            DeepMind said Deep Blue searched thousands of times more positions than AlphaGo did.
+            DeepMind said Deep Blue searched thousands of times more positions than AlphaGo did, and Google said the win came about a decade earlier than many people expected.
         </p>
         <p>
             Instead of searching more, AlphaGo used neural networks to search smarter.
@@ -394,6 +408,19 @@
             The value network does the same job as a heuristic evaluation function in minimax, but it was learned from data instead of written by people.
             The networks were first trained with supervised learning on games from human experts, which means learning from labeled examples of the right move.
             Then AlphaGo improved with reinforcement learning by playing against itself, where winning the game acts as the reward, so its policy moves toward whatever actually wins.
+        </p>
+        <p>
+            Two moments from the match show what this looked like in practice.
+            In Game 2, AlphaGo played move 37, which DeepMind estimated had about a 1 in 10,000 chance of being played by a human.
+            If AlphaGo had only used supervised learning, it would mostly copy what humans do, but reinforcement learning let it find moves no human would have picked.
+            In Game 4, Lee Sedol played his own 1 in 10,000 move, move 78, and AlphaGo responded with a mistake at move 79 and lost the game.
+            That showed that a learned evaluation can still be wrong, the same way any model trained on data can make bad predictions on situations it was not ready for.
+        </p>
+        <p>
+            The next version, AlphaGo Zero, went even further.
+            It skipped human games completely and learned only by playing against itself, and it beat the version that played Lee Sedol 100 games to 0.
+            This connects directly to reinforcement learning, where an agent learns by trial and reward instead of being told the right answer.
+            The human examples were not needed, and they may have even held the original AlphaGo back.
         </p>
         <p>
             Comparing the two events shows how AI changed in under 20 years.
@@ -407,6 +434,9 @@
             Sources: "The history of AI" by Tim Mucci, Matthew Finio and Amanda Downie, IBM Think (updated 19 August 2026).
             "AlphaGo: Mastering the ancient game of Go with Machine Learning" by David Silver and Demis Hassabis, Google Research Blog (January 27, 2016).
             "Mastering the game of Go with deep neural networks and tree search" by David Silver et al., Nature 529 (2016).
+            "Deep Blue," IBM History.
+            "What we learned in Seoul with AlphaGo," Google Blog (March 2016).
+            "Mastering the game of Go without human knowledge" by David Silver et al., Nature 550 (2017).
         </p>
     </main>
 
