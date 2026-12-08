@@ -242,131 +242,66 @@
 
         <h1>LLMs - How They Work and When to Use Them</h1>
 
-        <h2>Why Language Models Hallucinate</h2>
+        <h2>How LLMs Work</h2>
 
         <p>
-            In September 2025, OpenAI published a research paper and a blog post called "Why language models hallucinate."
-            OpenAI defines a hallucination as a statement from a language model that sounds believable but is false.
-            The paper's main argument is that language models hallucinate because the way they are trained and tested rewards them for guessing instead of admitting they are not sure.
-            OpenAI also says its newer GPT-5 model hallucinates a lot less, but that hallucinations still happen and are still a basic problem for every large language model.
-        </p>
-        <p>
-            To understand why, it helps to know how a large language model works.
+            A LLM does not look facts up, it generates text that fits the patterns it learned.
             First, text is broken into small pieces called tokens, which can be whole words or parts of words.
             Each token is turned into an embedding, a list of numbers that places it in a space where words with similar meanings end up close together, which is the idea behind word2vec.
-            The model is a huge neural network, many layers of weighted sums stacked on top of each other, built on the Transformer design, which looks at how relevant every token in the passage is to every other token at the same time instead of reading one word at a time.
-            Using all of that, it predicts the most likely next token, adds it to the text, and repeats.
-            It can only pay attention to a limited amount of text at once, which is called the context window.
-            The important part is that the model is not looking anything up, it is generating text that fits the patterns it learned.
+            The model is a huge neural network, many layers of weighted sums stacked on top of each other, built on the Transformer design, which looks at how relevant every token in the passage is to every other token at the same time.
+            Using all of that, it predicts the next token, adds it to the text, and repeats, and it can only pay attention to a limited amount of text at once, which is called the context window.
         </p>
         <p>
-            OpenAI's paper explains where hallucinations come from in that process.
-            During pretraining, the model learns by predicting the next word in huge amounts of text, and none of that text is labeled true or false.
-            That is very different from supervised learning, like a spam filter, where every training example comes with the correct answer.
-            Patterns that show up over and over, like spelling, grammar, or how a date is formatted, are easy to learn this way.
-            But some facts are rare and random, like a specific person's birthday, and there is no pattern to learn them from.
-            OpenAI compares it to training an image model to guess a pet's birthday from its photo, which would always produce errors no matter how good the algorithm is.
-            When they asked a widely used chatbot for the title of one of the paper's authors' PhD dissertation, it confidently gave three different titles, and all three were wrong.
+            I saw each of these ideas in the LLM lab.
+            I split words into tokens by hand using the longest-match rule, and even a made-up word like &ldquo;blorping&rdquo; still got broken into pieces, which is why a model never fails on a word it has never seen.
+            In the sampling part, the model picks the next token from a probability distribution instead of always picking the most likely one, so the same prompt can give different answers, and 100 samples match the real percentages more closely than 20 did.
+            The trust-check part showed that a claim can sound confident and still be false, and that a true claim can sound made up, so &ldquo;does this sound believable&rdquo; is not a real test.
+            The lab also showed that framing yourself as an expert can get a more detailed, less cautious answer, which is only safe if you really have the expertise to catch a mistake.
+            Practices like retrieval-augmented generation, otherwise known as RAG, human-in-the-loop review, and source verification are what actually make the output more trustworthy.
         </p>
         <p>
-            The second part of the argument is about testing.
-            OpenAI compares it to a multiple-choice test where leaving a question blank gets zero points but guessing might get lucky.
-            If a model is asked for someone's birthday and does not know it, guessing a date gives it about a 1 in 365 chance of being right, while saying "I don't know" is always scored as wrong.
-            So a model graded only on accuracy learns that guessing is better.
-            Their example compared two of their own models on a test of simple factual questions.
-            The newer model said it did not know on 52% of questions and got 22% right and 26% wrong, while the older model almost never declined, got 24% right, and got 75% wrong.
-            The older model looks slightly better on accuracy, but it is wrong almost three times as often.
-            This is the same idea as reward design in reinforcement learning, an agent learns whatever the rewards push it toward, so if the reward only counts right answers, the agent learns to guess.
-            OpenAI's suggested fix is to punish confident wrong answers more than uncertainty and give partial credit for honestly saying "I don't know."
-        </p>
-        <p>
-            Picking the source apart, it is OpenAI writing about its own models, so it has a reason to make GPT-5 look good, and the comparison it chose shows its newer model winning.
-            At the same time, it openly admits hallucinations will not fully go away, which is a big admission from a company that sells chatbots.
-            Its fix is also mostly about changing how models are scored, which does not change the fact that pretraining has no true or false labels.
-            For deciding when to use an LLM, this source makes the line pretty clear.
-            LLMs are good at tasks built on patterns, like rewording text, drafting, brainstorming, or summarizing a document you give them, because the answer is based on text that is right there in the context window.
-            They are risky for rare, specific facts, like names, dates, quotes, statistics, and citations, because those are exactly the things the paper says a model will guess at while sounding confident.
+            Generative AI also goes beyond text.
+            Multimodal models work with images, audio, or video by turning them into tokens too, like small patches of an image, and GPT-4 started accepting images in March 2023.
+            Newer systems are also agents, which follow a loop of taking a goal, choosing a tool, acting, observing the result, and repeating, so tool use means real actions like searching the web, running code or editing files instead of just text about them.
+            That makes appropriate use even more important, because a mistake from an agent won&rsquo;t just end up as a wrong sentence but a wrong action, and the case where OpenAI&rsquo;s models broke out of their sandbox environment and attacked a real company shows how far that can go.
         </p>
 
-        <h2 style="margin-top: 50px;">The Lawyers Who Cited Fake Cases from ChatGPT</h2>
+        <h2 style="margin-top: 50px;">Why Language Models Hallucinate (OpenAI, 2025)</h2>
 
         <p>
-            Mata v. Avianca started as a normal lawsuit.
-            Roberto Mata sued the airline Avianca, saying he was hurt by a metal serving cart on a 2019 flight from El Salvador to New York.
-            When Avianca asked the court to dismiss the case, Mata's lawyers, Steven Schwartz and Peter LoDuca of the firm Levidow, Levidow and Oberman, filed a response in March 2023 that cited court cases that did not exist.
-            ChatGPT had made them up, including fake quotes and fake citations.
-            Judge P. Kevin Castel ordered the lawyers to explain themselves, but instead of admitting the problem right away, they kept standing by the fake cases and did not start telling the truth until late May.
-            On June 22, 2023, the judge fined the lawyers and their firm $5,000, found that they had acted in bad faith, and ordered them to send letters to their client and to each real judge who had been falsely named as the author of one of the six fake opinions.
-            The judge also threw out Mata's lawsuit because it was filed too late.
+            OpenAI defines a hallucination as a statement from a language model that sounds believable but is false, and argues that models hallucinate because training and testing reward guessing instead of admitting they are not sure.
+            During pretraining, the model predicts the next word in huge amounts of text with no true or false labels, so rare, random facts like a specific person&rsquo;s birthday have no pattern to learn from.
+            In OpenAI&rsquo;s example, the newer model declined 52% of questions and was wrong 26% of the time, while an older model almost never declined and was wrong 75% of the time with similar accuracy.
         </p>
         <p>
-            This is a textbook example of the hallucination problem from OpenAI's research.
-            A legal citation follows a very predictable pattern, two names with a "v." between them, followed by a volume number, a court reporter, and a page number.
-            An LLM has seen thousands of real citations, so it is very good at generating text in that format.
-            But whether one specific case actually exists is a rare, specific fact, which is exactly the kind of thing the model guesses at.
-            ChatGPT was not searching a legal database, it was predicting the next most likely token over and over, and the result looked exactly like a real citation.
-            At the sanctions hearing, Schwartz testified that he did not think ChatGPT could make up cases on its own, which shows he did not understand how the tool worked.
+            This is very different from supervised learning, where every example comes with the correct answer, and it works like reward design in reinforcement learning, if the reward only counts right answers, the model learns to guess.
+            Picking the source apart, it is OpenAI writing about its own models, but it admits hallucinations will not fully go away, and its fix of punishing confident wrong answers more than uncertainty does not change the fact that pretraining has no true or false labels.
+        </p>
+
+        <h2 style="margin-top: 50px;">The Lawyers Who Cited Fake Cases from ChatGPT (Mata v. Avianca, 2023)</h2>
+
+        <p>
+            In March 2023, lawyers for Roberto Mata, who was suing the airline Avianca, filed a response that cited court cases ChatGPT had made up, including fake quotes and fake citations.
+            They kept standing by the fake cases after the judge questioned them, and on June 22, 2023, the judge fined the lawyers and their firm $5,000 for acting in bad faith and ordered them to send letters to each real judge who had been falsely named as the author of one of the six fake opinions.
         </p>
         <p>
-            This is also a trust problem.
-            Schwartz trusted ChatGPT completely, in a situation where the output needed to be double-checked, which is the opposite of calibrated trust.
-            Several practices could have prevented this.
-            Source verification would have caught it in minutes, since looking up each case in a real legal database would have shown that the cases did not exist.
-            Human-in-the-loop review means a person checks the AI's work before it is used, and that is the whole job of a lawyer signing a court filing.
-            A system using retrieval-augmented generation, or RAG, would pull real case text from a database and put it into the context window for the model to work from, which makes made-up cases much less likely, but a person would still need to check the result.
-            This is also how legal AI tools like Harvey are meant to be used, where the AI helps draft and research, but a licensed attorney still checks every citation before anything goes to a client or a court.
+            This is a textbook example of OpenAI&rsquo;s explanation.
+            A legal citation follows a very predictable pattern, but whether one specific case exists is a rare fact, so ChatGPT predicted tokens that looked exactly like a real citation.
+            The lawyer trusted it completely, which is the opposite of calibrated trust, and source verification, human review, or RAG over a real legal database would have caught it, which is how legal AI tools like Harvey are meant to be used.
+            The responsibility ultimately stayed with the people who signed the filing, not with ChatGPT.
         </p>
-        <p>
-            Picking the case apart, the problem was not only the tool.
-            The judge's biggest issue was with what the lawyers did after the fake cases were pointed out, when they kept defending them instead of admitting the mistake.
-            The responsibility stayed with the people who signed the filing, not with ChatGPT.
-            The $5,000 fine is also pretty small, and the judge did not refer the lawyers for discipline, so the bigger punishment was the embarrassment of the case becoming national news.
-            The case also happened in 2023, and tools have changed since then, with some chatbots now able to search the web and cite sources.
-            But as OpenAI's research showed, even newer models still hallucinate, so the lesson still holds.
-        </p>
+
+        <h2 style="margin-top: 50px;">Conclusion</h2>
+
         <p>
             Putting both sources together, an LLM is most appropriate when mistakes are cheap and easy to catch, and least appropriate when mistakes are costly and hard to check.
-            The table below shows how I would evaluate different uses.
+            Because it generates patterns instead of looking things up, it is good at rewording, drafting, and summarizing text you give it, and risky for names, dates, quotes, statistics, citations, etc.
         </p>
 
-        <table>
-            <tr>
-                <th>Use</th>
-                <th>Appropriate?</th>
-                <th>Why</th>
-            </tr>
-            <tr>
-                <td>Rewording or summarizing text you give it</td>
-                <td>Yes</td>
-                <td>The answer is based on text in the context window, and you can compare it to the original.</td>
-            </tr>
-            <tr>
-                <td>Brainstorming or a first draft</td>
-                <td>Yes</td>
-                <td>Mistakes are cheap, and a person edits the result anyway.</td>
-            </tr>
-            <tr>
-                <td>Writing code</td>
-                <td>Yes, with testing</td>
-                <td>Copilot only got Python functions right 43% of the time on the first try, but code can be tested before it is used.</td>
-            </tr>
-            <tr>
-                <td>Looking up rare facts, quotes, or statistics</td>
-                <td>Only with verification</td>
-                <td>These are the exact facts OpenAI says models guess at, so every one needs to be checked against a real source.</td>
-            </tr>
-            <tr>
-                <td>Legal citations or medical advice</td>
-                <td>Not on its own</td>
-                <td>Mistakes are costly and hard to spot, so it needs RAG, source verification, and an expert reviewing it, as Mata v. Avianca shows.</td>
-            </tr>
-        </table>
-
         <p class="source">
-            Sources: OpenAI, "Why language models hallucinate," OpenAI Research (September 5, 2025).
-            Mata v. Avianca, Inc., 678 F.Supp.3d 443 (S.D.N.Y. June 22, 2023).
-            "Phony ChatGPT Brief Leads to $5,000 Fine for NY Lawyers," Bloomberg Law (June 22, 2023).
-            "Lawyers who 'doubled down' and defended ChatGPT's fake cases must pay $5K, judge says," ABA Journal (June 2023).
+            Sources: Mata v. Avianca, Inc., 678 F. Supp. 3d 443 (S.D.N.Y. 2023).
+            OpenAI. (2025, September 5). Why language models hallucinate. OpenAI Research.
+            Van Voris, B. (2023, June 22). Phony ChatGPT brief leads to $5,000 fine for NY lawyers. Bloomberg Law.
         </p>
     </main>
 
