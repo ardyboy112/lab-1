@@ -250,46 +250,45 @@
 
         <h1>Intelligent Behavior - Search Problems</h1>
 
-        <h2>Problem 1: Solving a Rubik's Cube</h2>
+        <h2>Search and Adversarial Reasoning</h2>
+
+        <p>
+            An AI agent often has to choose between millions of possible moves, and search is how it decides what to do.
+            An intelligent agent perceives its surroundings and takes actions to reach a goal, and before it can search for anything, the problem has to be framed: the state (only what actually matters), the initial state, the actions, the transition model, the goal test, and the path cost.
+            After that, the size of the search tree is the whole problem.
+        </p>
+        <p>
+            In the cave search lab, we had to trace BFS, DFS, and A* by hand on a 16-chamber cave where every passage cost light.
+            BFS checks every chamber one passage away before any chamber two passages away, so it finds the fewest passages but explores most of the cave.
+            DFS commits to one direction and only backtracks at a dead end, so it can explore less and still return a worse path.
+            A* explores the nodes with the lowest f(n) = g(n) + h(n), where g is the cost so far and h is an estimate of the cost left, and it found a path with more passages that still cost less light.
+            A* was built for the Shakey robot and now runs GPS.
+        </p>
+        <p>
+            When there is an opponent, it becomes an adversarial search.
+            MAX picks the highest value, MIN picks the lowest, and minimax works up from the utility values at the terminal states.
+            In the minimax lab I traced alpha-beta pruning on the Power Core game and on Nim, where alpha is the best value MAX has locked in, beta is the best value MIN has locked in, and once alpha is at least beta the rest of the branch can be skipped without changing the answer.
+            For example, in homework 5, the criminal was MAX, the police were MIN, and two leaves were pruned.
+            When a game tree is too deep to search to the end, a heuristic evaluation function estimates how good an unfinished position is.
+        </p>
+
+        <h2 style="margin-top: 50px;">Problem 1: Solving a Rubik&rsquo;s Cube</h2>
 
         <figure>
             <img class="cube-pic" src="11259.png" alt="A scrambled 3 by 3 Rubik's Cube">
         </figure>
 
         <p>
-            A Rubik's Cube is a 3 by 3 puzzle where each of the six faces can be turned.
-            When it is scrambled, the colors are mixed up across all the faces, and the goal is to turn the faces until every face is one solid color.
-            Most people solve it with memorized steps that take more than 40 moves, but a computer can look for the shortest possible solution.
-            The question is, how should an AI agent search for that solution?
+            The state is where every piece is and which way it faces, since the plastic&rsquo;s color and how the cube is held do not matter in this case.
+            The initial state is the scrambled cube, the goal state has every face one color, and the actions are turning any of the six faces a quarter turn either way or a half turn, so the branching factor is 18.
+            Each move costs 1, and there are 43,252,003,274,489,856,000 possible positions, but researchers proved in 2010 that every one can be solved in 20 moves or less.
         </p>
         <p>
-            Before any search can happen, the problem needs to be framed and the agent has to decide what actually matters.
-            The color of the plastic, how fast the faces are turned, and which way the cube is held do not matter, the only thing worth remembering is where every piece is and which way it is facing.
-            That arrangement is the state.
-            The initial state is the scrambled cube, and the goal state is the cube with every face one color.
-            The actions are turning any of the six faces a quarter turn clockwise, a quarter turn counterclockwise, or a half turn, which gives 18 possible actions from every state, so the branching factor is 18.
-            The transition model is simple, each turn moves exactly 8 pieces and gives a new arrangement.
-            The path cost is the number of moves, and each move costs 1.
-            The state space is huge, there are 43,252,003,274,489,856,000 possible positions.
-            In 2010, a team of researchers used about 35 CPU-years of computer time donated by Google to prove that every one of those positions can be solved in 20 moves or less, which means the deepest goal is at depth 20 in the search tree.
-        </p>
-        <p>
-            Breadth-first search would check every node at one depth before moving further out.
-            Since every move costs the same, BFS would find the shortest solution, but it would have to keep every node at the current depth in memory.
-            With a branching factor of 18, the tree has 18 nodes at depth 1, 324 at depth 2, and 18 to the 20th power at depth 20, so BFS would run out of memory long before it got there.
-            Depth-first search would commit to one branch and follow it as far as possible, which uses much less memory.
-            The problem is that DFS could keep going forever, for example it could turn the right face clockwise and then counterclockwise and end up right back where it started, and even if it found a solution it would probably not be the shortest one.
-            DFS would at least need a depth limit, like stopping at 20 moves, to be usable.
-        </p>
-        <p>
-            The best fit is A* search, which explores the node with the lowest f(n) = g(n) + h(n).
-            Here g(n) is the number of moves made so far, and h(n) is an estimate of how many moves are left.
-            One simple heuristic is to count how many pieces are in the wrong spot or facing the wrong way and divide that number by 8.
-            Since a single turn can only move 8 pieces, this estimate can never be more than the real number of moves needed, and a heuristic that never overestimates is what lets A* skip most of the tree while still finding the shortest solution.
-            A better heuristic would give A* a more accurate estimate and let it skip even more of the search tree.
-            In 1997, Richard Korf built an optimal Rubik's Cube solver using a version of A* with heuristics that were precomputed and stored in tables, so the agent could look up an estimate for part of the cube instead of calculating it every time.
-            Even with a good heuristic, the size of the state space is the whole problem, and the right algorithm is what turns an impossible search into one that can actually finish.
-            Minimax would not make sense here, because the cube is not an opponent, it just sits there and never fights back.
+            BFS would find the shortest solution, but with 18 to the 20th power nodes at depth 20 it would run out of memory.
+            DFS uses less memory but could turn a face back and forth forever, and its answer would rarely be the shortest.
+            The best fit is A*, with g(n) as the moves so far and h(n) as the number of misplaced pieces divided by 8, since one turn moves at most 8 pieces so the estimate never overestimates and A* can skip most of the tree while still finding the shortest solution.
+            Richard Korf built an optimal solver this way using precomputed heuristic tables.
+            Minimax does not apply, because the cube never fights back.
         </p>
 
         <h2 style="margin-top: 50px;">Problem 2: Playing Connect Four</h2>
@@ -299,47 +298,31 @@
         </figure>
 
         <p>
-            Connect Four is a two-player game played on a board with 7 columns and 6 rows.
-            Players take turns dropping a disc into a column, and the disc falls to the lowest open spot.
-            The first player to get four of their discs in a row horizontally, vertically, or diagonally wins, and if all 42 spots fill up with no winner, the game is a draw.
-            Unlike the Rubik's Cube, there is another player who is actively trying to win, so the agent cannot just plan a path to the goal.
-            Whatever move it makes, the opponent gets to respond.
+            In Connect Four, players drop discs into a 7 by 6 board, and the first to get four in a row wins.
+            The first player is MAX and the second is MIN, the state is every disc on the board plus whose turn it is, the actions are dropping a disc into any column that is not full, so the branching factor is at most 7, and the terminal states have a utility of +1 for a MAX win, -1 for a MIN win, and 0 for a draw.
+            A game can last 42 moves, so the tree can be 42 levels deep.
         </p>
         <p>
-            This makes Connect Four an adversarial search problem.
-            The first player is MAX and the second player is MIN, and they take turns choosing moves, the same way the criminal and the police took turns in my Jailbreak heist problem.
-            The state is the position of every disc on the board plus whose turn it is.
-            The initial state is the empty board.
-            The actions are dropping a disc into any column that is not full, so the branching factor is at most 7 and gets smaller as columns fill up.
-            The terminal states are boards where someone has four in a row or where the board is full.
-            The utility value of a terminal state can be +1 if MAX wins, -1 if MIN wins, and 0 for a draw.
-            A full game can last 42 moves, so the game tree can be 42 levels deep, and there are about 4.5 trillion possible positions.
+            The algorithm to use for this is minimax with alpha-beta pruning.
+            Since pruning can only start after one branch is fully resolved, checking the middle column first makes alpha and beta tighten faster, so more branches get pruned.
+            A computer playing in real time cannot always search 42 moves deep, so it needs a depth limit and a heuristic evaluation function, like counting each player&rsquo;s open three-in-a-rows, the same way my Jailbreak problem would estimate how full the duffel bag is.
+            In 1988, James Dow Allen and Victor Allis solved the game, showing the first player always wins by starting in the middle.
         </p>
+
+        <h2 style="margin-top: 50px;">Conclusion</h2>
+
         <p>
-            The algorithm to use is minimax with alpha-beta pruning.
-            Minimax works from the terminal states back up, MAX picks the child with the highest value and MIN picks the child with the lowest value, assuming both players play their best.
-            Alpha-beta pruning skips branches that cannot change the final decision without changing the answer minimax would give.
-            In my Jailbreak problem, the tree was small enough that only two leaves were pruned, but in Connect Four the order the columns are checked makes a big difference.
-            Pruning can only start after at least one branch is fully resolved, so if the agent checks the strongest moves first, like the middle column, alpha and beta tighten faster and more branches get pruned.
-            Checking columns from the middle out is a simple way to get much more out of alpha-beta pruning.
-        </p>
-        <p>
-            Even with pruning, a regular computer playing in real time cannot always search 42 moves deep, so the agent would need a depth limit and a heuristic evaluation function.
-            The evaluation function would estimate how good an unfinished board is, for example by counting how many open three-in-a-rows and two-in-a-rows each player has, and giving extra points for discs in the middle column since they can be part of the most possible lines.
-            This is the same idea as my Jailbreak problem, where I said a full robbery would be too deep to search and would need to be estimated from things like how full the duffel bag is.
-            Connect Four is also a good example of how far search can go.
-            In 1988, James Dow Allen and Victor Allis each solved the game on their own, only 15 days apart, and showed that the first player can always force a win by starting in the middle column.
-            Allis used depth-first search together with strategy rules, which means that with perfect play, the result of every Connect Four game is already decided before the first disc is dropped.
-            The difference between Connect Four and the Rubik's Cube shows that the right algorithm depends on how the problem is framed, if nothing fights back, A* can search for the cheapest path, but if an opponent responds to every move, the agent needs minimax.
+            Both problems show how search models intelligent behavior, framing a problem as states, actions, and goals turns figuring out what to do into a search a computer can run, and the framing decides the algorithm.
+            If nothing fights back, like the Rubik&rsquo;s Cube, A* can search for the cheapest path, and if an opponent responds to every move, like Connect Four, the agent needs minimax with alpha-beta pruning.
+            In both, a good heuristic is what lets the search finish.
         </p>
 
         <p class="source">
-            Sources: "God's Number is 20," cube20.org.
-            "Google Helps Find Simplest Solution to Rubik's Cube," Mathematical Association of America (August 17, 2010).
-            Richard Korf, "Finding Optimal Solutions to Rubik's Cube Using Pattern Databases," AAAI (1997).
-            Victor Allis, "A Knowledge-based Approach of Connect-Four. The Game is Solved: White Wins," Master's Thesis, Vrije Universiteit (1988).
-            John Tromp, "John's Connect Four Playground."
-            Image: "Rubik's cube.svg," Wikimedia Commons, licensed under CC BY-SA 3.0.
+            Sources: Davidson, M., Dethridge, J., Kociemba, H., &amp; Rokicki, T. (2010). God's number is 20. cube20.org.
+            Mathematical Association of America. (2010, August 17). Google helps find simplest solution to Rubik's Cube.
+            Korf, R. (1997). Finding optimal solutions to Rubik's Cube using pattern databases. AAAI.
+            Allis, V. (1988). A knowledge-based approach of Connect-Four. The game is solved: White wins [Master's thesis, Vrije Universiteit].
+            Image: "Rubik's cube.svg," Wikimedia Commons, CC BY-SA 3.0.
         </p>
     </main>
 
