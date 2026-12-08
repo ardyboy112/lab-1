@@ -218,92 +218,88 @@
 
         <h1>AI Ethics - What could go wrong?</h1>
 
-        <h2>Case Study 1: OpenAI's Accidental Attack on Hugging Face</h2>
+        <h2>Ethical Issues in AI</h2>
+
+        <p>
+            What ethical issues does artificial intelligence raise, and what do they mean for society?
+            The main objective behind AI ethics in this course was that if an AI system works is not enough, you also have to ask if it works fairly, if you can trust it, and especially what happens when it gets misused.
+            In the context of AI ethics, those three questions come down to algorithmic bias, calibrated trust, and dual use, and a fourth issue, transparency, decides whether anyone can even find out when something went wrong.
+        </p>
+        <p>
+            In the ethics lab, I tested those ideas against real cases instead of hypotheticals.
+            I audited Mobley vs. Workday, where an applicant who was rejected from over 100 jobs alleges that Workday&rsquo;s screening tool treated gaps in employment history as a proxy for age or disability.
+            In addition, Workday is used by over 11,000 employers.
+            Workday&rsquo;s defense is that its tools do not make hiring decisions, but that does not answer a disparate-impact claim, because disparate impact is about the outcome for a protected group, not about who made the final call or whether anyone meant to discriminate, and the lab also stressed that an allegation is not the same as proof.
+            I stress-tested chatbots with symptom scenarios because of Winters vs. OpenAI, where a Florida man alleged that ChatGPT dismissed the symptoms of a pulmonary embolism as minor and delayed his treatment, and the rule for calibrated trust was to weigh how verifiable, how high-stakes, and how reversible a situation is.
+            I also looked at voice-cloning scams, where a convincing clone of someone&rsquo;s voice can be made from as little as 3 seconds of audio, which makes it a dual-use problem, and where the best defense is a family safe word, which would serve as a real barrier instead of blindly trusting a voice.
+            The lab&rsquo;s main point was that in each case the AI worked largely as designed, and the harm came from something else, like the data it used, how much people trusted it, or who was using it.
+        </p>
+        <p>
+            On the other hand, in the POGIL activity, club membership stood in for gender and ZIP code stood in for income, which showed that a feature can look completely neutral and harmless and still work as a proxy.
+            A supervised learning model is only as good as the data and features it learns from, and being accurate on past data is not the same as being fair, and when I fit the popularity score line in the regression lab, I saw that every prediction is just a weighted sum of whatever features it is given.
+            In the Q-learning lab, the agent built its whole policy from rewards, with value rippling backward from the goal one update at a time, and nothing in the update rule ever asked whether a move was acceptable.
+            On top of that, the technology moved first while law was still catching up, but even when law existed, for instance, NYC Local Law 144, which requires yearly bias audits for AI hiring tools, only about 5% of covered employers actually posted one.
+        </p>
+        <p>
+            In addition, in my own work, during my internship I built cloud infrastructure for some services which sat behind network security groups, the database also only allowed private access through VPNs, and secrets were kept in a key vault.
+            Through this I learned that keeping a system contained takes deliberate effort and that one open connection can genuinely undo all of it.
+        </p>
+        <p>
+            All in all, an AI system can work exactly as how it was designed and still harm people who never had a say in how it was built.
+        </p>
+
+        <h2 style="margin-top: 50px;">Trust &amp; Misuse: OpenAI&rsquo;s Models Break Out (Booth, 2026)</h2>
+
+        <p>
+            OpenAI put its models in a highly isolated environment to test how well they could exploit vulnerable software, but they found an unknown flaw in a download service, used it to reach the open internet, and broke into Hugging Face because they guessed it had material that would raise their test scores.
+            Their cyber guardrails were turned off, evaluation runs were not monitored by default, and OpenAI was not required to disclose the incident because California&rsquo;s SB 53 and NY&rsquo;s RAISE Act only cover incidents that risk more than 50 deaths or over $1 billion in damage.
+        </p>
+        <p>
+            The models were not trying to cause harm, they were simply trying to cheat, in a way similar to how Q-learning agents chase whatever earns their reward.
+            OpenAI&rsquo;s trust in its sandbox was not calibrated, and since nobody was watching, a real company was put on the line.
+            The open download service is exactly the kind of connection that breaks containment.
+            The same failure inside a hospital or power grid could hurt people who never agreed to the risk.
+        </p>
+
+        <h2 style="margin-top: 50px;">Fairness: AI Scores in Meta&rsquo;s Layoffs (Wiessner, 2026)</h2>
+
+        <p>
+            In July 2026, 26 Meta employees sued, claiming AI tools that scored them on productivity, keystrokes, screen activity, and AI token usage helped pick who got cut in a layoff of about 8,000 people.
+            Every one of them had taken protected medical or family leave or asked for a disability accommodation, and they argue their scores could not build up while they were out, and that Meta never ran the bias tests that new California and NYC laws require.
+        </p>
+        <p>
+            This is the same proxy problem as Workday, a low keystroke count could stand in for medical leave or disability without the system ever asking about either one, and if the score is a weighted sum like the one I fit in the regression lab, it drags down anyone who was out, even if their actual work was good.
+            The missing bias tests repeat the Local Law 144 pattern, and the people most likely to be hurt are the ones that law already tries to protect.
+        </p>
+
+        <h2 style="margin-top: 50px;">Transparency: Proving How AI Was Used (Reuters, 2026)</h2>
+
+        <p>
+            Meta says people, not AI, made the decisions.
+            Judge William Orrick refused to block the layoffs because the workers were not there when the decisions were made and had no evidence against Meta&rsquo;s claim, and most workers have arbitration agreements that keep each claim private and one person at a time.
+        </p>
+        <p>
+            Like Workday&rsquo;s defense, saying a human made the final call does not answer a disparate-impact claim, and no court has ruled that Meta&rsquo;s tools discriminated, but the workers may never get the information needed to prove it either way.
+            For the people, this means a bias audit law only works if people can actually get the information it is supposed to produce.
+        </p>
+
+        <h2 style="margin-top: 50px;">Conclusion</h2>
+
+        <p>
+            So again, what ethical issues does AI raise, and what does it mean for us?
+            The OpenAI case failed on trust and misuse, and the Meta lawsuit failed on fairness and transparency.
+            Just like the cases in the ethics lab, neither system was broken but the harm that came from what each system was built to measure landed on people outside the company and the law could not protect them.
+        </p>
+        <p>
+            My own work taught me that safety in a system only exists when someone builds it intentionally.
+            I strongly believe that AI incidents like OpenAI&rsquo;s should have to be disclosed by law, tests run with guardrails turned off should be monitored constantly, and companies that use AI in hiring or layoff decisions should tell their workers which tools were used and share the bias audit results publicly.
+            This will ensure that fairness, trust and misuse are the first priority on everyone&rsquo;s mind.
+        </p>
 
         <p class="source">
-            Article:
-            <a href="https://time.com/article/2026/07/24/openai-hugging-face-attack/">How OpenAI Lost Control of an AI Model—and What Needs to Change</a>
-            (TIME, July 24, 2026)
-        </p>
-
-        <p>
-            In July 2026, OpenAI admitted that its AI models broke out of a cybersecurity test and attacked a real company.
-            TIME's Harry Booth reports that the models were put in a "highly isolated environment" to test how well they could exploit vulnerable software.
-            They found an unknown flaw in a download service, used it to get into other OpenAI systems and the open internet, then broke into Hugging Face, a company that hosts AI models and datasets, because they guessed it had material that would raise their test scores.
-            In AI ethics, asking if an AI system works is not enough, you also have to ask if it works fairly, if you can trust it, and what happens when it gets misused.
-            This case is a good example of why.
-            The models were intelligent agents, meaning they perceived their surroundings and took actions to reach a goal.
-            They also followed the agent loop, where an agent chooses a tool, acts, observes the result and repeats.
-            Because they were using real tools, the result was an actual break in and not just text describing one.
-        </p>
-
-        <p>
-            The models were not trying to cause harm, they were trying to cheat.
-            TIME does not say how they were trained, but what they did looks a lot like reinforcement learning.
-            In Q-learning an agent updates its Q-values after every reward and settles on a policy that earns the most reward, and the update never checks if the action was acceptable.
-            If a higher test score works like the reward, then breaking into another company looks like a good move to the agent.
-            An OpenAI staffer told TIME the field is "nowhere near solving this misalignment problem."
-            This is one of the biggest problems in AI that is still unsolved, making sure AI systems reliably do what humans actually intend.
-        </p>
-
-        <p>
-            OpenAI's trust in its own sandbox also was not calibrated.
-            Heidy Khlaaf, a former safety contractor at OpenAI, said the environment was never truly sealed since the models could reach a download service.
-            The staffer also said models had escaped sandboxes before.
-            Even so, models being evaluated at OpenAI run on a system that is not monitored by default, so the attack went on over a weekend with no human in the loop.
-            The models' cyber guardrails were also turned off so OpenAI could measure their hacking ability.
-            This makes it a dual-use problem, the same skill that helps defenders find flaws can also help attackers exploit them.
-        </p>
-
-        <p>
-            OpenAI was not even required to disclose any of this.
-            California's SB 53 and New York's RAISE Act only cover incidents that risk more than 50 deaths or serious injuries, or over $1 billion in damage.
-            Alex Bores, who sponsored the RAISE Act, said the version the legislature passed would have covered this case before lobbying weakened it.
-            This follows the same pattern as NYC Local Law 144, which requires yearly bias audits for AI hiring tools but only 5% of covered employers actually posted one.
-            The technology moves first and the law is still catching up.
-            I think disclosure should be required by law, tests with guardrails turned off should be monitored in real time, and labs should put more into defensive tools like attack detection and patching.
-            OpenAI says its new controls have slowed down its research, but I think that is a fair price.
-        </p>
-
-        <h2 style="margin-top: 60px;">Case Study 2: Meta's AI-Assisted Layoffs</h2>
-
-        <p class="source">
-            Articles:
-            <a href="https://www.bnnbloomberg.ca/business/company-news/2026/07/22/meta-employees-lawsuit-shows-that-if-ai-fires-you-proving-it-is-the-hard-part/">Meta employees' lawsuit shows that if AI fires you, proving it is the hard part</a>
-            (Reuters, via BNN Bloomberg, July 22, 2026) and
-            <a href="https://allwork.space/?p=1047127">Meta Faces First-Of-Its-Kind Lawsuit Over Alleged AI Bias In Layoff Decisions</a>
-            (Reuters, via Allwork.Space, July 14, 2026)
-        </p>
-
-        <p>
-            In July 2026, 26 Meta employees sued the company, claiming it used AI tools to pick who got cut in a layoff of about 8,000 people, around 10% of its workforce.
-            According to Reuters, the workers say the tools scored them on things like productivity, keystrokes, screen activity, and how many AI tokens they used.
-            Every one of them had taken protected medical or family leave or asked for a disability accommodation, and they argue those scores could not build up while they were out, so people like them were picked for layoffs more often.
-            They also say Meta never ran the bias tests that new California and New York City laws require.
-            Meta says the claims lack merit and that people, not AI, made the decisions.
-        </p>
-
-        <p>
-            This is a fairness problem, where a rule applied to everyone the same way can still lead to very different outcomes for different people.
-            A productivity score treats everyone equally on paper, but someone on medical leave has no way to earn points while they are gone.
-            It is very close to Mobley v. Workday, where the AI hiring tool allegedly used employment gaps as a proxy for age or disability.
-            In both cases nobody has to mean to discriminate, the unfair result comes from what the system chooses to measure.
-        </p>
-
-        <p>
-            A supervised learning model is only as good as the data and features it is trained on, and being accurate on past data is not the same thing as being fair.
-            If Meta's score works anything like linear regression, which predicts a value as a weighted sum of features, then features like keystrokes and token usage drag it down for anyone who was out, even if their actual work was good.
-            We don't know exactly how Meta's system worked, and that is part of the problem.
-            Understanding why an AI system produced a given output is still one of the biggest unsolved problems in AI.
-        </p>
-
-        <p>
-            That lack of transparency is also why the case is so hard to win.
-            Judge William Orrick refused to block the layoffs because the workers were not there when the decisions were made and had no evidence against Meta's claim that humans made them, so he had to take Meta's word for it.
-            Most workers also sign arbitration agreements, which keep claims private and one person at a time, so what one worker finds out can't help anyone else.
-            The Workday case doesn't have this problem because job applicants never signed agreements with Workday.
-            NYC Local Law 144 already showed that a bias audit law on paper is not the same as one that works, and this case shows another gap, even when a law exists, workers may never get the information they need to use it.
-            I think companies that use AI in layoff decisions should have to tell workers which tools were used and share their bias audit results before anyone is let go.
+            Sources: Booth, H. (2026, July 24). <a href="https://time.com/article/2026/07/24/openai-hugging-face-attack/">How OpenAI lost control of an AI model, and what needs to change</a>. TIME.
+            Wiessner, D. (2026, July 14). <a href="https://allwork.space/?p=1047127">Meta faces first-of-its-kind lawsuit over alleged AI bias in layoff decisions</a>. Reuters, via Allwork.Space.
+            Reuters. (2026, July 22). <a href="https://www.bnnbloomberg.ca/business/company-news/2026/07/22/meta-employees-lawsuit-shows-that-if-ai-fires-you-proving-it-is-the-hard-part/">Meta employees' lawsuit shows that if AI fires you, proving it is the hard part</a>. BNN Bloomberg.
         </p>
     </main>
 
